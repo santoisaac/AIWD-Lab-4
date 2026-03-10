@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz App</title>
+    <style>
+        body {
+            background-color: #f0f8ff; /* Light blue, you can change it */
+            font-family: Arial, sans-serif;
+        }
+
+        #quizForm {
+            background-color: #ffffff; /* White form background */
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        #score {
+            text-align: center;
+            color: green;
+        }
+
+        #warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+<title>Quiz App</title>
+</head>
+<body>
+
+<h2>Quiz</h2>
+
+<div>Time Left: <span id="timer">10</span></div>
+<p id="warning"></p>
+
+<form id="quizForm">
+
+<p>1. Capital of France?</p>
+<input type="radio" name="q1" value="a"> Paris
+<input type="radio" name="q1" value="b"> London
+<input type="radio" name="q1" value="c"> Rome
+
+<p>2. 2 + 2 = ?</p>
+<input type="radio" name="q2" value="a"> 3
+<input type="radio" name="q2" value="b"> 4
+<input type="radio" name="q2" value="c"> 0
+
+<p>3. HTML stands for?</p>
+<input type="radio" name="q3" value="a"> Hyper Text Markup Language
+<input type="radio" name="q3" value="b"> High Text Machine Language
+<input type="radio" name="q3" value="c"> Hyper Text Makeup Language
+
+<p>4. CSS is used for?</p>
+<input type="radio" name="q4" value="a"> Styling
+<input type="radio" name="q4" value="b"> Database
+<input type="radio" name="q4" value="c"> Server
+
+<p>5. JavaScript is?</p>
+<input type="radio" name="q5" value="a"> Programming Language
+<input type="radio" name="q5" value="b"> Operating System
+<input type="radio" name="q5" value="c"> Database
+<br><br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+<h3 id="score"></h3>
+
+<script>
+
+let time = 10;
+
+let timer = setInterval(function(){
+
+time--;
+document.getElementById("timer").innerText = time;
+
+if(time == 5){
+document.getElementById("warning").innerText = "Only 5 seconds remaining!";
+}
+
+if(time == 0){
+submitQuiz();
+}
+
+},1000);
+
+function submitQuiz(){
+
+clearInterval(timer);
+
+let answers = {
+q1:"a",
+q2:"b",
+q3:"a",
+q4:"a",
+q5:"a"
+};
+
+let score = 0;
+let form = document.forms["quizForm"];
+
+for(let q in answers){
+if(form[q].value == answers[q]){
+score++;
+}
+}
+
+document.getElementById("score").innerText = "Final Score: " + score + "/5";
+
+let inputs = document.querySelectorAll("input");
+inputs.forEach(i => i.disabled = true);
+
+}
+
+</script>
+
+</body>
+</html>
